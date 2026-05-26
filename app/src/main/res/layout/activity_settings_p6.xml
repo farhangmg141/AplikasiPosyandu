@@ -19,59 +19,53 @@
             app:navigationIconTint="@color/white" />
     </com.google.android.material.appbar.AppBarLayout>
 
-    <androidx.core.widget.NestedScrollView
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="16dp"
         app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
-        <LinearLayout
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Informasi &amp; Privasi"
+            android:fontFamily="@font/poppins_bold"
+            android:textSize="18sp"
+            android:textColor="@color/posyandu_text_primary"
+            android:layout_marginBottom="12dp"
+            android:layout_marginStart="8dp"/>
+
+        <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="20dp">
+            app:cardCornerRadius="16dp"
+            app:cardElevation="2dp">
 
-            <com.google.android.material.card.MaterialCardView
+            <ListView
+                android:id="@+id/listViewSettings"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:cardCornerRadius="12dp">
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical">
+                android:divider="#EEEEEE"
+                android:dividerHeight="1dp"
+                android:padding="8dp"
+                android:scrollbars="none" />
 
-                    <com.google.android.material.switchmaterial.SwitchMaterial
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:padding="16dp"
-                        android:text="Notifikasi Jadwal"
-                        android:fontFamily="@font/poppins_regular"
-                        android:checked="true"/>
+        </com.google.android.material.card.MaterialCardView>
 
-                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#EEEEEE"/>
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnLogout"
+            style="@style/Widget.MaterialComponents.Button.TextButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="Keluar Akun"
+            android:textColor="@android:color/holo_red_dark"
+            android:textAllCaps="false"
+            android:fontFamily="@font/poppins_bold"
+            app:icon="@android:drawable/ic_lock_power_off"
+            app:iconTint="@android:color/holo_red_dark"/>
 
-                    <com.google.android.material.switchmaterial.SwitchMaterial
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:padding="16dp"
-                        android:text="Mode Hemat Data"
-                        android:fontFamily="@font/poppins_regular"/>
-
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnAbout"
-                style="@style/Widget.MaterialComponents.Button.TextButton"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
-                android:text="Tentang Aplikasi"
-                android:gravity="start"
-                android:textAllCaps="false"
-                android:fontFamily="@font/poppins_regular"
-                app:icon="@android:drawable/ic_menu_info_details"/>
-
-        </LinearLayout>
-    </androidx.core.widget.NestedScrollView>
+    </LinearLayout>
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>
