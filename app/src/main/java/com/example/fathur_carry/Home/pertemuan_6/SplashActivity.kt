@@ -8,6 +8,7 @@ import android.os.Looper
 import android.view.View
 import android.view.animation.AnimationUtils
 import androidx.appcompat.app.AppCompatActivity
+import com.example.fathur_carry.OnboardingActivity
 import com.example.fathur_carry.R
 import com.example.fathur_carry.databinding.ActivitySplashBinding
 
@@ -21,13 +22,10 @@ class SplashActivity : AppCompatActivity() {
         binding = ActivitySplashBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // 1. Hide system UI for immersive feel
         window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_FULLSCREEN
-
 
         val scaleUp = AnimationUtils.loadAnimation(this, R.anim.scale_up_bounce)
         val fadeIn = AnimationUtils.loadAnimation(this, R.anim.fade_in)
-
 
         binding.cvLogo.startAnimation(scaleUp)
         
@@ -46,18 +44,17 @@ class SplashActivity : AppCompatActivity() {
             binding.splashProgress.startAnimation(fadeIn)
         }, 800)
 
-        // 4. Navigation Logic
         val sessionManager = SessionManager(this)
 
         Handler(Looper.getMainLooper()).postDelayed({
-            val intent = if (sessionManager.isLoggedIn()) {
-                Intent(this, HomeActivity::class.java)
-            } else {
-                Intent(this, LoginActivity::class.java)
+            val intent = when {
+                sessionManager.isFirstTimeRun() -> Intent(this, OnboardingActivity::class.java)
+                sessionManager.isLoggedIn() -> Intent(this, HomeActivity::class.java)
+                else -> Intent(this, LoginActivity::class.java)
             }
             startActivity(intent)
             overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out)
             finish()
-        }, 3500)
+        }, 3000)
     }
 }

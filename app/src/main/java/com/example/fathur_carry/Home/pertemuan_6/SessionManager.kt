@@ -12,6 +12,7 @@ class SessionManager(context: Context) {
         private const val FULL_NAME = "full_name"
         private const val PHONE = "phone"
         private const val ADDRESS = "address"
+        private const val IS_FIRST_TIME_RUN = "isFirstTimeRun"
     }
 
     fun saveLoginSession(username: String) {
@@ -19,6 +20,16 @@ class SessionManager(context: Context) {
         editor.putBoolean(IS_LOGGED_IN, true)
         editor.putString(USERNAME, username)
         editor.apply()
+    }
+
+    fun setFirstTimeRun(isFirstTime: Boolean) {
+        val editor = prefs.edit()
+        editor.putBoolean(IS_FIRST_TIME_RUN, isFirstTime)
+        editor.apply()
+    }
+
+    fun isFirstTimeRun(): Boolean {
+        return prefs.getBoolean(IS_FIRST_TIME_RUN, true)
     }
 
     fun saveProfile(fullName: String, phone: String, address: String) {

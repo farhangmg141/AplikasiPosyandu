@@ -24,6 +24,11 @@
         </activity>
 
         <activity
+            android:name=".OnboardingActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Posyandu.NoActionBar" />
+
+        <activity
             android:name=".AuthActivity"
             android:exported="false"
             android:theme="@style/Theme.Posyandu.NoActionBar" />

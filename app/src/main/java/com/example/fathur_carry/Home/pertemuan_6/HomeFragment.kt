@@ -4,14 +4,22 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.fragment.app.Fragment
+import androidx.recyclerview.widget.LinearLayoutManager
+import com.example.fathur_carry.NewsAdapter
 import com.example.fathur_carry.R
+import com.example.fathur_carry.api.PicsumImage
+import com.example.fathur_carry.api.RetrofitClient
 import com.example.fathur_carry.databinding.FragmentHomeP6Binding
 import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.OnMapReadyCallback
 import com.google.android.gms.maps.SupportMapFragment
 import com.google.android.gms.maps.model.LatLng
 import com.google.android.gms.maps.model.MarkerOptions
+import retrofit2.Call
+import retrofit2.Callback
+import retrofit2.Response
 
 class HomeFragment : Fragment(), OnMapReadyCallback {
 
@@ -33,9 +41,9 @@ class HomeFragment : Fragment(), OnMapReadyCallback {
         val username = sessionManager.getUsername()
         binding.tvWelcome.text = "Halo, $username!"
 
-        val activity = requireActivity() as HomeActivity
-
-
+        // Setup News RecyclerView
+        setupNewsRecyclerView()
+        fetchNews()
 
         binding.menuRecord.setOnClickListener {
             val intent = android.content.Intent(requireContext(), CatatanActivity::class.java)
@@ -52,15 +60,27 @@ class HomeFragment : Fragment(), OnMapReadyCallback {
             startActivity(intent)
         }
 
-
-
-        binding.cardArticle.setOnClickListener {
-            val intent = android.content.Intent(requireContext(), ArticleDetailActivity::class.java)
-            startActivity(intent)
-        }
-
         val mapFragment = childFragmentManager.findFragmentById(R.id.home_map) as SupportMapFragment
         mapFragment.getMapAsync(this)
+    }
+
+    private fun setupNewsRecyclerView() {
+        binding.rvNews.layoutManager = LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
+    }
+
+    private fun fetchNews() {
+        RetrofitClient.picsumApi.getImages(1, 10).enqueue(object : Callback<List<PicsumImage>> {
+            override fun onResponse(call: Call<List<PicsumImage>>, response: Response<List<PicsumImage>>) {
+                if (response.isSuccessful) {
+                    val newsList = response.body() ?: emptyList()
+                    binding.rvNews.adapter = NewsAdapter(newsList)
+                }
+            }
+
+            override fun onFailure(call: Call<List<PicsumImage>>, t: Throwable) {
+                Toast.makeText(requireContext(), "Gagal memuat berita: ${t.message}", Toast.LENGTH_SHORT).show()
+            }
+        })
     }
 
     override fun onMapReady(googleMap: com.google.android.gms.maps.GoogleMap) {

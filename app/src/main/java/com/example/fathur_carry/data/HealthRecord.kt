@@ -1,0 +1,13 @@
+package com.example.fathur_carry.data
+
+import androidx.room.Entity
+import androidx.room.PrimaryKey
+
+@Entity(tableName = "health_records")
+data class HealthRecord(
+    @PrimaryKey(autoGenerate = true) val id: Int = 0,
+    val date: String,
+    val weight: String,
+    val height: String,
+    val status: String
+)

@@ -20,8 +20,6 @@ class HomeActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
-        // Aktifkan Edge-to-Edge
         enableEdgeToEdge()
 
         binding = ActivityHomeP7Binding.inflate(layoutInflater)
@@ -29,15 +27,7 @@ class HomeActivity : AppCompatActivity() {
 
         sessionManager = SessionManager(this)
 
-        // Handle Insets untuk Root dan Toolbar
-        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.updatePadding(left = systemBars.left, right = systemBars.right)
-            binding.toolbar.updatePadding(top = systemBars.top)
-            insets
-        }
-
-        // Handle Insets untuk Bottom Navigation
+        // Berikan padding bawah agar konten tidak tertutup Bottom Navigation Bar
         ViewCompat.setOnApplyWindowInsetsListener(binding.bottomNavigation) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.updatePadding(bottom = systemBars.bottom)
@@ -49,34 +39,25 @@ class HomeActivity : AppCompatActivity() {
                 MaterialAlertDialogBuilder(this@HomeActivity)
                     .setTitle("Keluar")
                     .setMessage("Tutup aplikasi Posyandu Digital?")
-                    .setPositiveButton("Keluar") { _, _ ->
-                        finish()
-                    }
+                    .setPositiveButton("Keluar") { _, _ -> finish() }
                     .setNegativeButton("Batal", null)
                     .show()
             }
         })
 
         binding.bottomNavigation.setOnItemSelectedListener { item ->
-            // Menghindari reload fragment yang sama
-            val currentFragment = supportFragmentManager.findFragmentById(R.id.fragment_container)
-            if (binding.bottomNavigation.selectedItemId == item.itemId && currentFragment != null) {
-                return@setOnItemSelectedListener false
-            }
+            if (binding.bottomNavigation.selectedItemId == item.itemId) return@setOnItemSelectedListener false
 
             when (item.itemId) {
                 R.id.nav_home -> {
-                    binding.toolbar.title = "Home"
                     loadFragment(HomeFragment())
                     true
                 }
                 R.id.nav_chatbot -> {
-                    binding.toolbar.title = "Chatbot"
                     loadFragment(ChatbotFragment())
                     true
                 }
                 R.id.nav_profile -> {
-                    binding.toolbar.title = "Profil Pengembang"
                     loadFragment(ProfileFragment())
                     true
                 }
@@ -99,16 +80,10 @@ class HomeActivity : AppCompatActivity() {
             }
         }
 
-        // Set default fragment
         if (savedInstanceState == null) {
-            binding.toolbar.title = "Home"
             loadFragment(HomeFragment())
             binding.bottomNavigation.selectedItemId = R.id.nav_home
         }
-    }
-
-    fun navigateTo(itemId: Int) {
-        binding.bottomNavigation.selectedItemId = itemId
     }
 
     private fun loadFragment(fragment: Fragment) {

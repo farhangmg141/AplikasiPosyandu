@@ -1,11 +1,10 @@
 plugins {
     alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.ksp)
 }
 
 android {
-    buildFeatures {
-        viewBinding = true
-    }
     namespace = "com.example.fathur_carry"
     compileSdk = 35
 
@@ -20,7 +19,7 @@ android {
     }
 
     buildTypes {
-        getByName("release") {
+        release {
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
@@ -28,42 +27,20 @@ android {
             )
         }
     }
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
-    }
-}
 
-// Task to fix resource names and locations
-tasks.register("fixResourceFiles") {
-    doLast {
-        // Fix font names
-        val fontDir = file("src/main/res/font")
-        if (fontDir.exists()) {
-            fontDir.listFiles()?.forEach { f ->
-                val name = f.name
-                if (name == "OFL.txt") {
-                    f.delete()
-                    println("Deleted: $name")
-                } else {
-                    val newName = name.lowercase().replace("-", "_")
-                    if (name != newName) {
-                        val destination = file("src/main/res/font/$newName")
-                        if (f.renameTo(destination)) {
-                            println("Renamed: $name -> $newName")
-                        }
-                    }
-                }
-            }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    kotlin {
+        compilerOptions {
+            jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
         }
-        
-        // Remove misplaced menu file in layout folder
-        val misplacedMenu = file("src/main/res/layout/menu_pertemuan5.xml")
-        if (misplacedMenu.exists()) {
-            if (misplacedMenu.delete()) {
-                println("Deleted misplaced menu file: layout/menu_pertemuan5.xml")
-            }
-        }
+    }
+
+    buildFeatures {
+        viewBinding = true
     }
 }
 
@@ -74,7 +51,23 @@ dependencies {
     implementation(libs.androidx.activity)
     implementation(libs.androidx.constraintlayout)
     implementation(libs.play.services.maps)
+    
+    // Onboarding & Network
+    implementation(libs.androidx.viewpager2)
+    implementation(libs.retrofit)
+    implementation(libs.retrofit.converter.gson)
+    implementation(libs.okhttp.logging)
+    implementation(libs.glide)
+
+    // Room Database
+    implementation(libs.androidx.room.runtime)
+    implementation(libs.androidx.room.ktx)
+    ksp(libs.androidx.room.compiler)
+
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
 }
+
+
+
